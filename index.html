@@ -20,11 +20,10 @@
                 <a href="#" class="nav-link" data-page="weather">天气</a>
                 <a href="#">景点</a>
                 <a href="#">数据</a>
-                <!-- 添加登录按钮 -->
                 <a href="#" id="login-btn">登录</a>
             </div>
         </div>
-        <!-- 轮播图部分 -->
+        <!-- 轮播图部分 + 新增指示器容器 -->
         <div class="slider-container">
             <div class="slider-inner">
                 <div class="slide">
@@ -44,13 +43,18 @@
                     </div>
                 </div>
                 <div class="slide">
-                    <img src="https://s.panlai.com/zb_users/upload/2025/03/20250325140114174288247451163.jpg-arthumbs"
-                        alt="醴陵风光">
+                    <img src="https://s.panlai.com/upload/20241025061711172980823172152.jpg-arthumbs" alt="醴陵风光">
                     <div class="slide-text">
                         <h2>烟花之都，璀璨绽放</h2>
                         <p>领略烟花艺术的绚丽，享受视觉盛宴</p>
                     </div>
                 </div>
+            </div>
+            <!-- 轮播指示器 -->
+            <div class="slider-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
             </div>
         </div>
         <div class="recommend">
@@ -121,7 +125,7 @@
                 </div>
             </div>
         </div>
-        <h3 style="margin-bottom: 20px; color: rgb(217, 99, 52);">未来三天预报</h3>
+        <h3 style="margin-bottom: 20px; color: #496485;">未来三天预报</h3>
         <div class="forecast" id="forecast">
             <!-- 天气预报将通过JS动态生成 -->
         </div>

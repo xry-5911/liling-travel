@@ -5,8 +5,13 @@
     font-family: "微软雅黑", Arial, sans-serif;
 }
 
+body {
+    background-color: #f7f9fc;
+    color: #333333;
+}
+
 .title {
-    color: rgb(217, 99, 52);
+    color: #496485;
 }
 
 .header {
@@ -14,13 +19,13 @@
     justify-content: space-between;
     align-items: center;
     padding: 15px;
-    background-color: rgb(254, 255, 238);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(73, 100, 133, 0.15);
 }
 
 .nav a {
     margin: 0 15px;
-    color: rgb(220, 89, 53);
+    color: #496485;
     font-size: 14px;
     font-weight: bold;
     transition: color 0.3s;
@@ -28,25 +33,27 @@
 }
 
 .nav a:hover {
-    color: rgb(180, 60, 30);
+    color: #718cae;
 }
 
-/* 修改轮播图容器 */
+/* ========== 【优化后 轮播图样式 重点修改区域】 ========== */
 .slider-container {
     width: 90%;
     height: 400px;
     margin: 30px auto;
     position: relative;
     overflow: hidden;
-    border-radius: 5px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    /* 加大圆角，更柔和 */
+    box-shadow: 0 8px 24px rgba(73, 100, 133, 0.18);
 }
 
 .slider-inner {
     width: 300%;
     height: 100%;
     display: flex;
-    transition: transform 0.8s ease-in-out;
+    transition: transform 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+    /* 顺滑缓动动画 */
 }
 
 .slide {
@@ -60,32 +67,79 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    transform: scale(1);
+    transition: transform 5s ease;
+    /* 图片缓慢放大，动态氛围感 */
 }
 
+.slide:hover img {
+    transform: scale(1.05);
+    /* 鼠标悬浮轻微放大 */
+}
+
+/* 渐变遮罩 + 文字区域优化，替代生硬黑色块 */
 .slide-text {
     position: absolute;
-    bottom: 30px;
+    bottom: 0;
     left: 0;
     right: 0;
     text-align: center;
-    color: white;
-    padding: 10px;
-    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    padding: 40px 20px 60px;
+    /* 底部渐变遮罩，自然过渡 */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
 }
 
 .slide-text h2 {
-    font-size: 24px;
-    margin-bottom: 5px;
+    font-size: 28px;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
 }
+
+.slide-text p {
+    font-size: 16px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    opacity: 0.95;
+}
+
+/* 新增：轮播指示器小圆点 */
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: #fff;
+    width: 28px;
+    /* 激活点拉长，区分当前页 */
+    border-radius: 6px;
+}
+
+/* ===================================================== */
 
 .recommend {
     padding: 40px 20px;
-    background-color: rgb(255, 255, 255);
+    background-color: #ffffff;
 }
 
 .recommend h3 {
     text-align: center;
-    color: rgb(255, 138, 80);
+    color: #496485;
     margin-bottom: 30px;
     font-size: 28px;
 }
@@ -101,15 +155,16 @@
 .scenery-item {
     width: calc(33.33% - 20px);
     margin-bottom: 20px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 10px rgba(73, 100, 133, 0.12);
     overflow: hidden;
     border-radius: 5px;
     transition: transform 0.3s, box-shadow 0.3s;
+    background: #fff;
 }
 
 .scenery-item:hover {
     transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 5px 15px rgba(73, 100, 133, 0.2);
 }
 
 .scenery-item img {
@@ -121,19 +176,19 @@
 .scenery-item h3 {
     text-align: center;
     font-size: 18px;
-    color: rgb(255, 93, 52);
+    color: #496485;
     padding: 10px;
 }
 
 .scenery-item p {
     text-align: center;
     font-size: 14px;
-    color: rgb(255, 183, 116);
+    color: #666666;
     padding: 0 10px 15px;
 }
 
 .footer {
-    background-color: chocolate;
+    background-color: #496485;
     color: white;
     text-align: center;
     padding: 20px;
@@ -151,7 +206,7 @@ a {
     right: 30px;
     width: 50px;
     height: 50px;
-    background: rgba(220, 89, 53, 0.8);
+    background: rgba(73, 100, 133, 0.8);
     color: white;
     border-radius: 50%;
     display: flex;
@@ -164,7 +219,7 @@ a {
     z-index: 1000;
     font-weight: bold;
     font-size: 20px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 5px rgba(73, 100, 133, 0.2);
 }
 
 .to-top.show {
@@ -173,7 +228,7 @@ a {
 }
 
 .to-top:hover {
-    background: rgb(220, 89, 53);
+    background: #718cae;
 }
 
 /* 登录模态框样式 */
@@ -193,7 +248,7 @@ a {
 .login-container {
     background-color: #fff;
     border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 5px 15px rgba(73, 100, 133, 0.3);
     width: 400px;
     max-width: 90%;
     padding: 30px;
@@ -228,7 +283,7 @@ a {
 
 .login-container h2 {
     text-align: center;
-    color: rgb(217, 99, 52);
+    color: #496485;
     margin-bottom: 25px;
 }
 
@@ -251,20 +306,21 @@ a {
 .form-group input {
     width: 100%;
     padding: 12px;
-    border: 1px solid #ddd;
+    border: 1px solid #e2e8f0;
     border-radius: 5px;
     font-size: 16px;
     transition: border-color 0.3s;
+    background: #f7f9fc;
 }
 
 .form-group input:focus {
-    border-color: rgb(217, 99, 52);
+    border-color: #496485;
     outline: none;
-    box-shadow: 0 0 5px rgba(217, 99, 52, 0.3);
+    box-shadow: 0 0 5px rgba(73, 100, 133, 0.3);
 }
 
 .login-btn {
-    background-color: rgb(217, 99, 52);
+    background-color: #496485;
     color: white;
     border: none;
     padding: 12px;
@@ -276,7 +332,7 @@ a {
 }
 
 .login-btn:hover {
-    background-color: rgb(200, 80, 40);
+    background-color: #718cae;
 }
 
 .login-options {
@@ -287,7 +343,7 @@ a {
 }
 
 .login-options a {
-    color: rgb(217, 99, 52);
+    color: #496485;
 }
 
 .login-options a:hover {
@@ -323,15 +379,16 @@ a {
 
 .weather-search input {
     padding: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid #e2e8f0;
     border-radius: 5px;
     width: 250px;
     font-size: 16px;
+    background: #f7f9fc;
 }
 
 .weather-search button {
     padding: 10px 20px;
-    background-color: rgb(217, 99, 52);
+    background-color: #496485;
     color: white;
     border: none;
     border-radius: 5px;
@@ -341,15 +398,15 @@ a {
 }
 
 .weather-search button:hover {
-    background-color: rgb(200, 80, 40);
+    background-color: #718cae;
 }
 
 .current-weather {
-    background: linear-gradient(135deg, #f8b878, #f88c5e);
+    background: linear-gradient(135deg, #718cae, #496485);
     border-radius: 10px;
     padding: 30px;
     color: white;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 15px rgba(73, 100, 133, 0.15);
     margin-bottom: 30px;
     display: flex;
     justify-content: space-between;
@@ -404,7 +461,7 @@ a {
     background-color: white;
     border-radius: 10px;
     padding: 20px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 3px 10px rgba(73, 100, 133, 0.1);
     text-align: center;
     transition: transform 0.3s;
 }
@@ -417,7 +474,7 @@ a {
     font-size: 18px;
     font-weight: bold;
     margin-bottom: 10px;
-    color: rgb(217, 99, 52);
+    color: #496485;
 }
 
 .forecast-icon {
@@ -439,7 +496,7 @@ a {
 .back-home {
     display: inline-block;
     padding: 10px 20px;
-    background-color: rgb(217, 99, 52);
+    background-color: #496485;
     color: white;
     border-radius: 5px;
     text-align: center;
@@ -448,7 +505,7 @@ a {
 }
 
 .back-home:hover {
-    background-color: rgb(200, 80, 40);
+    background-color: #718cae;
 }
 
 /* 加载动画 */
@@ -460,7 +517,7 @@ a {
 
 .loading-spinner {
     border: 5px solid #f3f3f3;
-    border-top: 5px solid rgb(217, 99, 52);
+    border-top: 5px solid #496485;
     border-radius: 50%;
     width: 50px;
     height: 50px;
